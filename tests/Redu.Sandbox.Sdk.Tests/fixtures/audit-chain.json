@@ -1,0 +1,100 @@
+{
+ "about": "Test data for the audit log's hash chain. records: a sandbox's event log as the sandbox service wrote it (records 1 to 15), each record's own text; record 13 holds NaN, so redu answers it withheld, as withheld_13 is. forged: a record a program in the sandbox could add after them, with lone surrogates. vectors: JSON texts, each with the canonical form and the h that Python's json.dumps(record without h, sort_keys=True, separators=(',', ':')) gives. not_json: texts that are not a JSON object.",
+ "records": [
+  "{\"seq\": 1, \"t_ns\": 1794026871643201794, \"mono_ns\": 9100000001000106, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"engine\", \"kind\": \"shim.start\", \"trust\": \"host\", \"data\": {\"pid\": 1548404, \"engine\": \"fake\", \"snapshot\": \"node@fake-1\"}, \"prev\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"h\": \"470481d7d4870eb6c6bbd5a4fb054f6b3424821cfe12161576a55267d1e8bcbe\"}",
+  "{\"seq\": 2, \"t_ns\": 1794026871644201797, \"mono_ns\": 9100000002000089, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"engine\", \"kind\": \"vm.restored\", \"trust\": \"host\", \"data\": {\"timings\": {\"restore_ms\": 0.202, \"guest_connect_ms\": 0.325, \"prefault_ms\": 0.113}, \"engine_timings\": null, \"guest_boot_id\": \"fake\"}, \"prev\": \"470481d7d4870eb6c6bbd5a4fb054f6b3424821cfe12161576a55267d1e8bcbe\", \"h\": \"b79be06b7d1be7045c9af1655b4ebd473d253f1e9b778d27c9f50a018410002b\"}",
+  "{\"seq\": 3, \"t_ns\": 1794026871645201800, \"mono_ns\": 9100000003000072, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"engine\", \"kind\": \"vm.paused\", \"trust\": \"host\", \"data\": {\"reason\": \"warm\"}, \"prev\": \"b79be06b7d1be7045c9af1655b4ebd473d253f1e9b778d27c9f50a018410002b\", \"h\": \"9218df68cf2bc977c224490383aac73c1651f3d35ac2716612232b88a298270f\"}",
+  "{\"seq\": 4, \"t_ns\": 1794026871646201803, \"mono_ns\": 9100000004000055, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"api\", \"kind\": \"sandbox.claim\", \"trust\": \"host\", \"data\": {\"owner\": {\"project_id\": \"p1\", \"user_id\": \"alice\"}, \"request_id\": \"req-1\", \"rules\": []}, \"prev\": \"9218df68cf2bc977c224490383aac73c1651f3d35ac2716612232b88a298270f\", \"h\": \"6a2bfab0262a3285dc41c24484d058266c290dbbe02ff7c5633fc206de4c2a8b\"}",
+  "{\"seq\": 5, \"t_ns\": 1794026871647201806, \"mono_ns\": 9100000005000038, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"engine\", \"kind\": \"vm.resumed\", \"trust\": \"host\", \"data\": {\"timings\": {\"resume_ms\": 0.054, \"guest_claim_ms\": 12.0, \"claim_total_ms\": 1e-05}}, \"prev\": \"6a2bfab0262a3285dc41c24484d058266c290dbbe02ff7c5633fc206de4c2a8b\", \"h\": \"8338b2a821b7b31ade7560a34cf3fcab5a2f86b9d263b868ef8d259410cdafb8\"}",
+  "{\"seq\": 6, \"t_ns\": 1794026871648201809, \"mono_ns\": 9100000006000021, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"api\", \"kind\": \"exec.request\", \"trust\": \"host\", \"data\": {\"argv\": [\"sh\", \"-c\", \"echo \\\"a\\\\b\\\" {x:[1,2]} , ] } NaN Infinity -Infinity \\t\\n\\u0001\\u007f caf\\u00e9 \\ud83d\\ude00 \\u2028 /\"], \"cmdline\": \"sh -c 'echo \\\"a\\\\b\\\" {x:[1,2]} , ] } NaN Infinity -Infinity \\t\\n\\u0001\\u007f caf\\u00e9 \\ud83d\\ude00 \\u2028 /'\", \"cwd\": null, \"request_id\": \"req-2\", \"stdin_bytes\": 0}, \"prev\": \"8338b2a821b7b31ade7560a34cf3fcab5a2f86b9d263b868ef8d259410cdafb8\", \"h\": \"6512b11994b95b20994b2c2843e704bb0679071098aad8bb6cb70ddad192c691\"}",
+  "{\"seq\": 7, \"t_ns\": 1794026871649201812, \"mono_ns\": 9100000007000004, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"api\", \"kind\": \"exec.result\", \"trust\": \"host\", \"data\": {\"request_seq\": 6, \"exit_code\": 0, \"signal\": null, \"guest_duration_us\": 1234, \"host_round_trip_ms\": 3.0, \"stdout_bytes\": 12, \"stderr_bytes\": 0, \"stdout_sha256\": \"a948904f2f0f479b8f8197694b30184b0d2ed1c1cd2a1ec0fb85d299a192a447\"}, \"prev\": \"6512b11994b95b20994b2c2843e704bb0679071098aad8bb6cb70ddad192c691\", \"h\": \"93925024527868d2a8a386b6b55a2bbccd81fb75419db8cd58ebc17f0b79671c\"}",
+  "{\"seq\": 8, \"t_ns\": 1794026871650201815, \"mono_ns\": 9100000007999987, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"net\", \"kind\": \"egress.connect\", \"trust\": \"host\", \"data\": {\"dst_ip\": \"151.101.0.223\", \"dst_port\": 443, \"host\": \"pypi.org\", \"proto\": \"tls\"}, \"prev\": \"93925024527868d2a8a386b6b55a2bbccd81fb75419db8cd58ebc17f0b79671c\", \"h\": \"44705b9060540f5584482061e9417ce983f09687ed0e46b0a918dc01f64b755c\"}",
+  "{\"seq\": 9, \"t_ns\": 1794026871651201818, \"mono_ns\": 9100000008999970, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"net\", \"kind\": \"egress.close\", \"trust\": \"host\", \"data\": {\"seq\": 8, \"bytes_up\": 517, \"bytes_down\": 9007199254740993, \"duration_ms\": 1234.0}, \"prev\": \"44705b9060540f5584482061e9417ce983f09687ed0e46b0a918dc01f64b755c\", \"h\": \"e80a56ff69d28e6580599c5e2866a8ea8033b8ebd47f546a58568c2767978f08\"}",
+  "{\"seq\": 10, \"t_ns\": 1794026871652201821, \"mono_ns\": 9100000009999953, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"api\", \"kind\": \"file.write\", \"trust\": \"host\", \"data\": {\"path\": \"/tmp/x\", \"bytes\": 3, \"sha256\": \"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\"}, \"prev\": \"e80a56ff69d28e6580599c5e2866a8ea8033b8ebd47f546a58568c2767978f08\", \"h\": \"7ca8b84a5f15139202a1e11c55a6b744d2f316ba367190ec6e5515bc5efbd7a7\"}",
+  "{\"seq\": 11, \"t_ns\": 1794026871653201824, \"mono_ns\": 9100000010999936, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"api\", \"kind\": \"file.read\", \"trust\": \"host\", \"data\": {\"path\": \"/tmp/x\"}, \"prev\": \"7ca8b84a5f15139202a1e11c55a6b744d2f316ba367190ec6e5515bc5efbd7a7\", \"h\": \"f0ddab3b3b74a215b8a617ce95d94e64b2021c0be8503e224cceaaa06fdaf97a\"}",
+  "{\"seq\": 12, \"t_ns\": 1794026871654201827, \"mono_ns\": 9100000011999919, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"guest\", \"kind\": \"proc.exec\", \"trust\": \"guest\", \"data\": {\"pid\": 77, \"ppid\": 1, \"argv\": [\"/bin/sh\", \"-c\", \"echo hi\"], \"t_ns\": 1794026871642201791, \"cmdline\": \"/bin/sh -c 'echo hi'\"}, \"prev\": \"f0ddab3b3b74a215b8a617ce95d94e64b2021c0be8503e224cceaaa06fdaf97a\", \"h\": \"b46b2e77661cfd2fec6f093022601e5cf9860f264aab67a22bde79b4af9ab635\"}",
+  "{\"seq\": 13, \"t_ns\": 1794026871655201830, \"mono_ns\": 9100000012999902, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"guest\", \"kind\": \"x.forged\", \"trust\": \"guest\", \"data\": {\"v\": NaN, \"w\": [Infinity, -Infinity], \"kind_of\": \"NaN\"}, \"prev\": \"b46b2e77661cfd2fec6f093022601e5cf9860f264aab67a22bde79b4af9ab635\", \"h\": \"75603bb3424cee064c80516b72d105d76fe85a05c6c83ddf1fbb276f859ab2fb\"}",
+  "{\"seq\": 14, \"t_ns\": 1794026871656201833, \"mono_ns\": 9100000013999885, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"engine\", \"kind\": \"vm.paused\", \"trust\": \"host\", \"data\": {\"zeta\": 1, \"alpha\": {\"z\": {}, \"a\": [], \"m\": [{}]}, \"neg\": -5, \"exp\": 1e+16, \"small\": -2.5e-07, \"reason\": \"idle\", \"idle_s\": 300}, \"prev\": \"75603bb3424cee064c80516b72d105d76fe85a05c6c83ddf1fbb276f859ab2fb\", \"h\": \"7380cf53d178078ed7e75381bb1b6f5390e6b9dd002f0adbbbd75a308a2d6167\"}",
+  "{\"seq\": 15, \"t_ns\": 1794026871657201836, \"mono_ns\": 9100000014999868, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"rule\", \"kind\": \"rule.deny\", \"trust\": \"host\", \"data\": {\"rule\": \"redu-egress-default\", \"seq\": 8, \"dst_ip\": \"151.101.0.223\", \"dst_port\": 443, \"host\": \"pypi.org\", \"proto\": \"tls\"}, \"prev\": \"7380cf53d178078ed7e75381bb1b6f5390e6b9dd002f0adbbbd75a308a2d6167\", \"h\": \"a08c5b0d1b62f9d6c65689b209d3ac1ff4292dff2b2d40aef2819b1afde6b671\"}"
+ ],
+ "withheld_13": {
+  "seq": 13,
+  "at": "2026-11-07T04:47:51.655Z",
+  "kind": "x.forged",
+  "source": "guest",
+  "trust": "guest",
+  "prev": "b46b2e77661cfd2fec6f093022601e5cf9860f264aab67a22bde79b4af9ab635",
+  "h": "75603bb3424cee064c80516b72d105d76fe85a05c6c83ddf1fbb276f859ab2fb",
+  "withheld": "not_json",
+  "bytes": 395
+ },
+ "forged": "{\"seq\": 16, \"t_ns\": 1794026871658201839, \"mono_ns\": 9100000015999851, \"sandbox_id\": \"43fb43a4-afff-4677-b25d-040e6a115e34\", \"source\": \"guest\", \"kind\": \"proc.exec\", \"trust\": \"guest\", \"data\": {\"pid\": 78, \"ppid\": 1, \"argv\": [\"/bin/echo\", \"\\ud800 \\udfff\"], \"t_ns\": 1794026871657201836}, \"prev\": \"a08c5b0d1b62f9d6c65689b209d3ac1ff4292dff2b2d40aef2819b1afde6b671\", \"h\": \"abf45735eefa17a43aafeb4a91540767e7301d57c3925283aac4cc895e7b3862\"}",
+ "vectors": [
+  {
+   "text": "{\"seq\": 1, \"h\": \"ignored\", \"data\": {\"h\": \"kept\", \"s\": \"\\ud800 lone \\udfff low \\ud83d\\ude00 pair \\udbff\\udfff max\"}}",
+   "canonical": "{\"data\":{\"h\":\"kept\",\"s\":\"\\ud800 lone \\udfff low \\ud83d\\ude00 pair \\udbff\\udfff max\"},\"seq\":1}",
+   "h": "504b3ca3483598b2a8684385855586ad26abd64e22dfbc5e6a9bfed98c1b18a7"
+  },
+  {
+   "text": "{\"\\uffff\": 1, \"\\ud83d\\ude00\": 2, \"a\": 3, \"\\u00e9\": 4, \"Z\": 5, \"\": 6, \"aa\": 7, \"a\\u0000\": 8, \"\\ud800\": 9, \"\\ue000\": 10}",
+   "canonical": "{\"\":6,\"Z\":5,\"a\":3,\"a\\u0000\":8,\"aa\":7,\"\\u00e9\":4,\"\\ud800\":9,\"\\ue000\":10,\"\\uffff\":1,\"\\ud83d\\ude00\":2}",
+   "h": "ed881fb0db2abd7bba49a564c8c1cdce9d2d98f55b862e0b672733c8ccab0a3a"
+  },
+  {
+   "text": "{\"f\": [1e22, 1.5e300, 5e-324, 0.30000000000000004, -0.0, 0.0, 1E5, 1.10, 0.0001, 1e-5, 123456789012345680000.0, 2.5e-07, 1e16, 9007199254740993.0, 2.2250738585072014e-308, 1.7976931348623157e308, 1e400, -1e400, 1e-400, 0.1, 100.0, 1e15, 123.456e2, 4.35, 0.000123, -1.5E+3, 2e-7, 1e23, 8.41e21, 5e-310, 9.999999999999999e22, 1.0e+0]}",
+   "canonical": "{\"f\":[1e+22,1.5e+300,5e-324,0.30000000000000004,-0.0,0.0,100000.0,1.1,0.0001,1e-05,1.2345678901234568e+20,2.5e-07,1e+16,9007199254740992.0,2.2250738585072014e-308,1.7976931348623157e+308,Infinity,-Infinity,0.0,0.1,100.0,1000000000000000.0,12345.6,4.35,0.000123,-1500.0,2e-07,1e+23,8.41e+21,5e-310,1e+23,1.0]}",
+   "h": "90145e36ce1919a6c96db50e3df748e54747b8d1b4bd4ffe5bedcbed5cdc85b2"
+  },
+  {
+   "text": "{\"i\": [-0, 0, 123456789012345678901234567890, -9223372036854775809, 18446744073709551616, 9007199254740993, -1, 1794026871643201794]}",
+   "canonical": "{\"i\":[0,0,123456789012345678901234567890,-9223372036854775809,18446744073709551616,9007199254740993,-1,1794026871643201794]}",
+   "h": "1674a671080ec24e8f20bc0570c091acc92be59c3851f23b57bf2ea674abbe3a"
+  },
+  {
+   "text": "{\"s\": \"\\u00E9\\/\\u0041 caf\\u00e9 \\u007f\\u0000\\u001f raw-\u00e9 \ud83d\ude00 \u2028 \\\"\\\\\\b\\f\\n\\r\\t ~ /\"}",
+   "canonical": "{\"s\":\"\\u00e9/A caf\\u00e9 \\u007f\\u0000\\u001f raw-\\u00e9 \\ud83d\\ude00 \\u2028 \\\"\\\\\\b\\f\\n\\r\\t ~ /\"}",
+   "h": "ccb29281f2ace23b3e3050e55ceb0a985b677f5be9a1cf50a632446cf41d11eb"
+  },
+  {
+   "text": "{\"a\": 1, \"b\": {\"x\": 1, \"x\": [2]}, \"a\": 3, \"h\": \"x\", \"h\": \"y\"}",
+   "canonical": "{\"a\":3,\"b\":{\"x\":[2]}}",
+   "h": "eb934533992523e953f8c43b8c6e353618069711e4ebd92640631f61bcb6c647"
+  },
+  {
+   "text": "{\"o\": {\"b\": [{\"d\": 1, \"c\": 2}], \"a\": {}}, \"e\": [], \"t\": true, \"n\": null, \"f\": false, \"deep\": [[[[{}]]]], \"h\": null}",
+   "canonical": "{\"deep\":[[[[{}]]]],\"e\":[],\"f\":false,\"n\":null,\"o\":{\"a\":{},\"b\":[{\"c\":2,\"d\":1}]},\"t\":true}",
+   "h": "4dc0a254a52bed3d6f4c4421bf3a220dc39839e1295e706eb03154ba3141f895"
+  },
+  {
+   "text": " \t\r\n{ \"b\" :\t[ 1 , 2 ] ,\r\n \"a\" : \"x\" , \"c\":{ } } \n",
+   "canonical": "{\"a\":\"x\",\"b\":[1,2],\"c\":{}}",
+   "h": "7270bd5ac43950d4208e1e7f3317c01aef83446b135a332fd276fdcba7b0f54d"
+  },
+  {
+   "text": "{\"seq\": 2}",
+   "canonical": "{\"seq\":2}",
+   "h": "5d5799fb7264dabb6fd150f58bb8bce13e51d23510bcc7206fcdceb4da2c364d"
+  }
+ ],
+ "not_json": [
+  "{\"a\": NaN}",
+  "[1, 2]",
+  "{\"a\": 1,}",
+  "{\"a\": 01}",
+  "{\"a\": \"x\ty\"}",
+  "{\"a\": 1} x",
+  "{\"a\": \"\\ud800",
+  "{\"a\": \"\\x\"}",
+  "{\"a\": .5}",
+  "{\"a\": 1e}",
+  "{\"a\": tru}",
+  "{\"a\": \"\\u12G4\"}",
+  "\"text\"",
+  "",
+  "{\"a\" 1}",
+  "{\"a\": -}",
+  "{\"a\": Infinity}",
+  "{\"a\": 1.}",
+  "{\"a\": +1}"
+ ]
+}

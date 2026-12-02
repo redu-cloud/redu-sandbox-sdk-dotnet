@@ -1,0 +1,20 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # the projects target net8.0; dotnet.sh pins the SDK image mcr.microsoft.com/dotnet/sdk:8.0.410
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.410"
+      # every test, against the fake redu in tests/Redu.Sandbox.Sdk.Tests (Kestrel, from the SDK's shared frameworks)
+      - run: dotnet test Redu.Sandbox.Sdk.sln

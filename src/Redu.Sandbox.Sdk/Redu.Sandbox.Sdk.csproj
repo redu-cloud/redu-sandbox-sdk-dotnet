@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Redu.Sandbox.Sdk</AssemblyName>
+    <RootNamespace>Redu.Sandbox</RootNamespace>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+
+    <!-- NuGet metadata: dotnet pack builds Redu.Sandbox.Sdk.<Version>.nupkg and its .snupkg from these. -->
+    <IsPackable>true</IsPackable>
+    <PackageId>Redu.Sandbox.Sdk</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>REDU CLOUD LTD</Authors>
+    <Company>REDU CLOUD LTD</Company>
+    <Copyright>Copyright 2026 REDU CLOUD LTD</Copyright>
+    <Product>redu.cloud sandbox SDK</Product>
+    <Description>A .NET client for the redu.cloud sandbox API: isolated machines started from a template, for running commands, reading and writing files, background work, snapshots, forks, egress rules, resize, secrets bound to hosts, SSH and the audit log with its hash chain. HttpClient and System.Text.Json only.</Description>
+    <PackageTags>redu;redu-cloud;sandbox;sandboxes;cloud;agents;api-client;sdk</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://redu.cloud</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/redu-cloud/redu-sandbox-sdk-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="Redu.Sandbox.Sdk.Tests" />
+  </ItemGroup>
+
+</Project>
