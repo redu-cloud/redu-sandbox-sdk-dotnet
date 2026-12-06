@@ -82,14 +82,17 @@ public class ReadmeTests
     public void EveryCsharpBlockOfTheReadmeIsInTheExamples()
     {
         string root = Repo.Root();
-        string md = File.ReadAllText(Path.Combine(root, "README.md")).Replace("\r", "");
         List<string> examples = Significant(File.ReadAllText(Path.Combine(root, "tests", "Redu.Sandbox.Sdk.Tests", "ReadmeExamples.cs")).Replace("\r", "").Split('\n'));
-        List<List<string>> blocks = CsharpBlocks(md);
-        Assert.True(blocks.Count >= 15, $"expected the README's C# blocks, found {blocks.Count}");
-        foreach (List<string> block in blocks)
+        foreach ((string file, int least) in new[] { (Path.Combine("docs", "reference.md"), 15), ("README.md", 2) })
         {
-            List<string> needle = Significant(block);
-            Assert.True(ContainsRun(examples, needle), "this README block is not in ReadmeExamples.cs:\n" + string.Join("\n", block));
+            string md = File.ReadAllText(Path.Combine(root, file)).Replace("\r", "");
+            List<List<string>> blocks = CsharpBlocks(md);
+            Assert.True(blocks.Count >= least, $"expected the C# blocks of {file}, found {blocks.Count}");
+            foreach (List<string> block in blocks)
+            {
+                List<string> needle = Significant(block);
+                Assert.True(ContainsRun(examples, needle), $"this block of {file} is not in ReadmeExamples.cs:\n" + string.Join("\n", block));
+            }
         }
     }
 
@@ -118,6 +121,11 @@ public class ReadmeTests
             await ReadmeExamples.QuickStart();
             Assert.Single(f.Requests("POST", "/exec$"));
             Assert.Single(f.Requests("DELETE", "^/v1/sandboxes/[^/]+$"));
+            await ReadmeExamples.ShortQuickStart();
+            Assert.Equal(2, f.Requests("POST", "/exec$").Count);
+            Assert.Equal(2, f.Requests("DELETE", "^/v1/sandboxes/[^/]+$").Count);
+            Assert.Single(f.Requests("PUT", "/files"));
+            Assert.Equal(ReduClient.DefaultBaseUrl, ReadmeExamples.ShortOptions());
 
             using (ReduClient tokenClient = ReadmeExamples.Token(_ => Task.FromResult(FakeRedu.SessionToken)))
             {

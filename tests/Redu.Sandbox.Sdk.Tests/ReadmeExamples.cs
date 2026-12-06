@@ -8,11 +8,43 @@ using System.Threading.Tasks;
 
 namespace Redu.Sandbox.Tests;
 
-// The README's C# examples. ReadmeTests.cs checks that every ```csharp block of README.md appears here line for line,
+// The C# examples of docs/reference.md and of README.md. ReadmeTests.cs checks that every ```csharp block of both appears here line for line,
 // and runs these methods against the fake redu. If the client's API changes, this stops compiling and the README is
 // fixed with it.
 internal static class ReadmeExamples
 {
+    /// <summary>The README's quick start.</summary>
+    public static async Task ShortQuickStart()
+    {
+        using var client = new ReduClient(); // reads REDU_API_KEY
+        Sandbox sb = await client.Sandboxes.CreateAsync(new CreateSandboxInput { Template = "ubuntu-node" });
+        try
+        {
+            ExecOutcome run = await client.Sandboxes.ExecAsync(sb.Id, new ExecInput { Command = "echo hello" });
+            Console.WriteLine($"{run.ExitCode} {run.Stdout}");
+
+            await client.Sandboxes.WriteFileAsync(sb.Id, "/tmp/note.txt", Encoding.UTF8.GetBytes("hi"));
+            Console.WriteLine(Encoding.UTF8.GetString(await client.Sandboxes.ReadFileAsync(sb.Id, "/tmp/note.txt")));
+        }
+        finally
+        {
+            await client.Sandboxes.DeleteAsync(sb.Id);
+        }
+    }
+
+    /// <summary>The README's options.</summary>
+    public static string ShortOptions()
+    {
+        using var client = new ReduClient(new ReduClientOptions
+        {
+            ApiKey = Environment.GetEnvironmentVariable("REDU_API_KEY"),
+            BaseUrl = "https://console.redu.cloud", // default: REDU_API_BASE, else this
+            RequestTimeout = TimeSpan.FromSeconds(120),
+            MaxRateLimitRetries = 2,
+        });
+        return client.BaseUrl;
+    }
+
     public static async Task QuickStart()
     {
         using var client = new ReduClient(Environment.GetEnvironmentVariable("REDU_API_KEY")!);

@@ -47,10 +47,10 @@ public class PublishReadyTests
     private static List<string> FilesMatching(Regex re) =>
         RepoFiles().Where(p => re.IsMatch(File.ReadAllText(Path.Combine(Repo.Root(), p), Encoding.UTF8))).ToList();
 
-    /// <summary>The text a customer reads: the README, and the source whose documentation comments ship in the package.</summary>
+    /// <summary>The text a customer reads: the README, the reference, and the source whose documentation comments ship in the package.</summary>
     private static List<(string Name, string Text)> CustomerFacing()
     {
-        var all = new List<(string, string)> { ("README.md", Read("README.md")), ("Redu.Sandbox.Sdk.csproj", Read("src", "Redu.Sandbox.Sdk", "Redu.Sandbox.Sdk.csproj")) };
+        var all = new List<(string, string)> { ("README.md", Read("README.md")), ("docs/reference.md", Read("docs", "reference.md")), ("Redu.Sandbox.Sdk.csproj", Read("src", "Redu.Sandbox.Sdk", "Redu.Sandbox.Sdk.csproj")) };
         foreach (string p in Directory.GetFiles(Path.Combine(Repo.Root(), "src", "Redu.Sandbox.Sdk"), "*.cs"))
         {
             all.Add((Path.GetFileName(p), File.ReadAllText(p, Encoding.UTF8)));
@@ -111,9 +111,9 @@ public class PublishReadyTests
         string md = Read("README.md");
         Assert.Contains("\ndotnet add package Redu.Sandbox.Sdk\n", md);
         Assert.Contains("<PackageReference Include=\"Redu.Sandbox.Sdk\" Version=\"" + ReduClient.Version + "\" />", md);
-        Assert.Contains("\n- License: Apache-2.0", md);
+        Assert.Contains("\nLicense: Apache-2.0", md);
         Assert.Contains("https://docs.redu.cloud/Services/sandboxes", md);
-        Assert.Contains("\n## License\n", md);
+        Assert.Contains("\n## More\n", md);
         Assert.Contains("Copyright 2026 REDU CLOUD LTD", md);
         foreach (string stale in new[] { "not published", "unpublished", "until the package is published", "preview", "not done yet", "choose a license", "private repo" })
         {
@@ -161,7 +161,7 @@ public class PublishReadyTests
             Assert.False(text.Contains("keeps no value", StringComparison.OrdinalIgnoreCase), name + " promises that redu keeps no value");
             Assert.False(text.Contains("A value is never stored", StringComparison.Ordinal), name + " promises that a value is never stored");
         }
-        string md = Regex.Replace(Read("README.md"), @"\s+", " ");
+        string md = Regex.Replace(Read("docs", "reference.md"), @"\s+", " ");
         Assert.Contains("A value is never shown back: it lives in the sandbox's own memory, and to keep the sandbox through the platform's maintenance", md);
         Assert.Contains("readable by the platform only, and removed when the sandbox is brought back", md);
         string inputs = Regex.Replace(Read("src", "Redu.Sandbox.Sdk", "Inputs.cs"), @"\s+///\s+", " ");
