@@ -613,6 +613,7 @@ public sealed partial class SandboxService
         ReduException? last = null;
         while (true)
         {
+            TimeSpan readStarted = clock.Elapsed;
             try
             {
                 RequestState st = await GetRequestAsync(workflowId, cancellationToken).ConfigureAwait(false);
@@ -632,7 +633,14 @@ public sealed partial class SandboxService
                 failedOnce = true;
                 last = e;
             }
-            if (clock.Elapsed + poll > limit)
+            // redu holds a read of a request still running up to about 10 s, answering as soon as it ends: after a held
+            // read the next one is sent at once, and only a quick answer waits out the rest of the poll interval.
+            TimeSpan rest = poll - (clock.Elapsed - readStarted);
+            if (rest < TimeSpan.Zero)
+            {
+                rest = TimeSpan.Zero;
+            }
+            if (clock.Elapsed + rest > limit)
             {
                 string hint = "Read it later with GetRequestAsync or WaitForRequestAsync." + kind switch
                 {
@@ -658,7 +666,7 @@ public sealed partial class SandboxService
             }
             try
             {
-                await Transport.SleepAsync(poll, "GET", path, cancellationToken).ConfigureAwait(false);
+                await Transport.SleepAsync(rest, "GET", path, cancellationToken).ConfigureAwait(false);
             }
             catch (ReduException e)
             {

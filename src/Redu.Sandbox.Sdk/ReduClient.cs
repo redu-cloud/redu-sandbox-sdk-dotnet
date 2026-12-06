@@ -67,7 +67,7 @@ public sealed class ReduClientOptions
 public sealed class ReduClient : IDisposable
 {
     /// <summary>This client's version, sent in its User-Agent.</summary>
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
 
     /// <summary>Where the API is when neither <see cref="ReduClientOptions.BaseUrl"/> nor <c>REDU_API_BASE</c> says otherwise.</summary>
     public const string DefaultBaseUrl = "https://console.redu.cloud";

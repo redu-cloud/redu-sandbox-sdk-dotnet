@@ -80,7 +80,7 @@ public class PublishReadyTests
         XDocument csproj = XDocument.Parse(Read("src", "Redu.Sandbox.Sdk", "Redu.Sandbox.Sdk.csproj"));
         string Prop(string name) => csproj.Descendants(name).Single().Value;
         Assert.Equal("Redu.Sandbox.Sdk", Prop("PackageId"));
-        Assert.Equal("0.1.0", Prop("Version"));
+        Assert.Equal("0.1.1", Prop("Version"));
         Assert.Equal(ReduClient.Version, Prop("Version"));
         Assert.Equal("Apache-2.0", Prop("PackageLicenseExpression"));
         Assert.Empty(csproj.Descendants("PackageLicenseFile"));

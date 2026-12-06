@@ -23,7 +23,7 @@ An account that sandboxes are not open to gets `403 sandboxes_not_available` on 
 dotnet add package Redu.Sandbox.Sdk
 ```
 
-or, in a project file, `<PackageReference Include="Redu.Sandbox.Sdk" Version="0.1.0" />`. Everything is in the
+or, in a project file, `<PackageReference Include="Redu.Sandbox.Sdk" Version="0.1.1" />`. Everything is in the
 `Redu.Sandbox` namespace.
 
 ## Quick start
@@ -41,6 +41,9 @@ finally
     await client.Sandboxes.DeleteAsync(sb.Id);
 }
 ```
+
+Make one `ReduClient` and reuse it for every call: it keeps its connections to the API between calls, and a client
+made per call opens a new connection (a TCP and TLS handshake) each time.
 
 ## Credentials
 
@@ -934,14 +937,14 @@ JSON texts with the hash Python's `json` module gives them, which the chain chec
 ## Releasing
 
 `src/Redu.Sandbox.Sdk/Redu.Sandbox.Sdk.csproj` carries the NuGet metadata: `PackageId` `Redu.Sandbox.Sdk`, its version
-(0.1.0, which `ReduClient.Version` repeats), the license expression `Apache-2.0`, the authors, the project and
+(0.1.1, which `ReduClient.Version` repeats), the license expression `Apache-2.0`, the authors, the project and
 repository URLs, and this README as the package readme. To release a version, set it in the project file and in
 `ReduClient.Version`, run the tests, build the package, and push the `.nupkg` (its `.snupkg` goes with it) with an API
 key of the package's owner on nuget.org:
 
 ```sh
 ./dotnet.sh pack src/Redu.Sandbox.Sdk -c Release -o artifacts
-dotnet nuget push artifacts/Redu.Sandbox.Sdk.0.1.0.nupkg --api-key <key> --source https://api.nuget.org/v3/index.json
+dotnet nuget push artifacts/Redu.Sandbox.Sdk.0.1.1.nupkg --api-key <key> --source https://api.nuget.org/v3/index.json
 ```
 
 ## License

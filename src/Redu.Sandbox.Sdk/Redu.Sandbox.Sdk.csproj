@@ -14,7 +14,7 @@
     <!-- NuGet metadata: dotnet pack builds Redu.Sandbox.Sdk.<Version>.nupkg and its .snupkg from these. -->
     <IsPackable>true</IsPackable>
     <PackageId>Redu.Sandbox.Sdk</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>REDU CLOUD LTD</Authors>
     <Company>REDU CLOUD LTD</Company>
     <Copyright>Copyright 2026 REDU CLOUD LTD</Copyright>
